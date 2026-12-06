@@ -2,27 +2,38 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/Mahasiswa.php';
-require_once __DIR__ . '/Produk.php';
+require_once __DIR__ . '/Rekening.php';
+require_once __DIR__ . '/Siswa.php';
 
-$mahasiswaList = [
-    new Mahasiswa('24.24.033020', 'Rezy Amda Pratama', 'Pendidikan Teknologi Informasi', 3.75),
-    new Mahasiswa('24.24.033021', 'Nadia Putri', 'Pendidikan Teknologi Informasi', 3.25),
-    new Mahasiswa('24.24.033022', 'Rizky Pratama', 'Pendidikan Teknologi Informasi', 2.85),
-];
+$a = new Rekening('001', 'Andi');
+$b = new Rekening('002', 'Rezy Amda Pratama');
 
-echo "=== DATA MAHASISWA ===\n";
-foreach ($mahasiswaList as $mahasiswa) {
-    echo $mahasiswa->info() . ' | Predikat: ' . $mahasiswa->predikat() . "\n";
+$a->setor(100000);
+echo "Saldo awal setor A: " . $a->getSaldo() . "\n";
+
+$a->transfer($b, 40000);
+echo "Saldo Rekening 001: " . $a->getSaldo() . "\n";
+echo "Saldo Rekening 002: " . $b->getSaldo() . "\n";
+
+echo "\nRiwayat Rekening 001:\n";
+foreach ($a->getRiwayat() as $item) {
+    echo "- {$item}\n";
 }
 
-$produkList = [
-    new Produk('Keyboard Mechanical', 350000, 8),
-    new Produk('Mouse Wireless', 145000, 15),
-    new Produk('USB Hub 4-Port', 95000, 12),
-];
+$siswa = new Siswa('Rezy Amda Pratama', 90);
+$siswa->setNilai(150); // Di luar 0-100 -> ditolak, nilai tetap 90
+echo "\nNilai Siswa: " . $siswa->getNilai() . "\n";
 
-echo "\n=== DATA PRODUK ===\n";
-foreach ($produkList as $produk) {
-    echo $produk->info() . "\n";
-}
+/*
+ * CONTOH 1 AKSES ILEGAL YANG DITOLAK PHP (Visibility error):
+ * Mengakses properti private $saldo secara langsung dari luar class Rekening:
+ * $a->saldo = 999999;
+ * Fatal error: Uncaught Error: Cannot access private property Rekening::$saldo
+ */
+
+/*
+ * CONTOH 2 AKSES ILEGAL YANG DITOLAK PHP (TypeError pada strict_types=1):
+ * Mengirimkan tipe data string ke setNilai(int) atau transfer(Rekening, float):
+ * $siswa->setNilai('sembilan puluh');
+ * Fatal error: Uncaught TypeError: Siswa::setNilai(): Argument #1 ($nilai) must be of type int, string given
+ */
