@@ -5,19 +5,20 @@ declare(strict_types=1);
 require_once __DIR__ . '/Notifikasi.php';
 
 /**
- * Mengirim pesan secara polimorfis ke seluruh objek Notifikasi.
- *
  * @param array<int, mixed> $notifikasi
+ * @return array<int, string>
  */
-function kirimSemua(array $notifikasi, string $pesan): void
+function kirimSemua(array $notifikasi, string $pesan): array
 {
-    foreach ($notifikasi as $kanal) {
-        if (!$kanal instanceof Notifikasi) {
-            throw new InvalidArgumentException(
-                'Setiap elemen $notifikasi harus mengimplementasikan interface Notifikasi.'
-            );
+    $hasil = [];
+
+    foreach ($notifikasi as $item) {
+        if (!$item instanceof Notifikasi) {
+            throw new InvalidArgumentException('Elemen harus mengimplementasikan Notifikasi.');
         }
 
-        $kanal->kirim($pesan);
+        $hasil[] = $item->kirim($pesan);
     }
+
+    return $hasil;
 }

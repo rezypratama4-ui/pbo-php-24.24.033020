@@ -7,12 +7,12 @@ require_once __DIR__ . '/Notifikasi.php';
 class SMS implements Notifikasi
 {
     public function __construct(
-        public string $nomorTujuan,
+        public string $nomor = '+6281234567890',
     ) {
     }
 
-    public function kirim(string $pesan): void
+    public function kirim(string $pesan): string
     {
-        echo "[SMS -> {$this->nomorTujuan}]: {$pesan}\n";
+        return "SMS ke {$this->nomor}: {$pesan}";
     }
 }

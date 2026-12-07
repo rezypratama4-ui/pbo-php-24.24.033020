@@ -7,13 +7,12 @@ require_once __DIR__ . '/Notifikasi.php';
 class Email implements Notifikasi
 {
     public function __construct(
-        public string $tujuan,
-        public string $subjek = 'Informasi Sistem',
+        public string $tujuan = 'user@example.com',
     ) {
     }
 
-    public function kirim(string $pesan): void
+    public function kirim(string $pesan): string
     {
-        echo "[Email -> {$this->tujuan}] ({$this->subjek}): {$pesan}\n";
+        return "Email ke {$this->tujuan}: {$pesan}";
     }
 }
