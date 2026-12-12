@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Models;
 
 use App\Traits\Timestampable;
@@ -10,18 +8,11 @@ class Buku
 {
     use Timestampable;
 
-    public function __construct(
-        public string $kode,
-        public string $judul,
-        public string $penulis,
-        public bool $tersedia = true,
-    ) {
-        $this->initTimestamps();
-    }
+    public string $judul;
 
-    public function ubahJudul(string $judulBaru): void
+    public function __construct(string $judul)
     {
-        $this->judul = $judulBaru;
+        $this->judul = $judul;
         $this->touch();
     }
 }

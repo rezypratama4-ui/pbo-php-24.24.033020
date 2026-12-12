@@ -1,25 +1,25 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Traits;
-
-use DateTimeImmutable;
 
 trait Timestampable
 {
-    public DateTimeImmutable $createdAt;
-    public ?DateTimeImmutable $updatedAt = null;
-
-    public function initTimestamps(): void
-    {
-        $now = new DateTimeImmutable();
-        $this->createdAt = $now;
-        $this->updatedAt = $now;
-    }
+    public ?string $createdAt = null;
+    public ?string $updatedAt = null;
 
     public function touch(): void
     {
-        $this->updatedAt = new DateTimeImmutable();
+        $now = (string) date('Y-m-d H:i:s');
+
+        if ($this->createdAt === null) {
+            $this->createdAt = $now;
+        }
+
+        $this->updatedAt = $now;
+    }
+
+    public function getCreatedAt(): ?string
+    {
+        return $this->createdAt;
     }
 }

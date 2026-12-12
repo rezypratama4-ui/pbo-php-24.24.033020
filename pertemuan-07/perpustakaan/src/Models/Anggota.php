@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Models;
 
 use App\Traits\Timestampable;
@@ -10,16 +8,11 @@ class Anggota
 {
     use Timestampable;
 
-    public function __construct(
-        public string $nimOrId,
-        public string $nama,
-    ) {
-        $this->initTimestamps();
-    }
+    public string $nama;
 
-    public function gantiNama(string $namaBaru): void
+    public function __construct(string $nama)
     {
-        $this->nama = $namaBaru;
+        $this->nama = $nama;
         $this->touch();
     }
 }
