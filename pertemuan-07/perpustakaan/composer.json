@@ -1,0 +1,13 @@
+{
+    "name": "rezypratama4-ui/perpustakaan",
+    "description": "Proyek Lab Pertemuan 7: Trait, Namespace, Composer PSR-4, dan Git",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.2"
+    }
+}
