@@ -7,15 +7,17 @@ require_once __DIR__ . '/Pegawai.php';
 class Staf extends Pegawai
 {
     public function __construct(
+        string $nip,
         string $nama,
         float $gajiPokok,
-        public float $tunjangan,
+        public string $bagian,
+        public float $tunjanganBagian = 500000,
     ) {
-        parent::__construct($nama, $gajiPokok);
+        parent::__construct($nip, $nama, $gajiPokok);
     }
 
     public function hitungGaji(): float
     {
-        return parent::hitungGaji() + $this->tunjangan;
+        return parent::hitungGaji() + $this->tunjanganBagian;
     }
 }

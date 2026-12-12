@@ -7,15 +7,16 @@ require_once __DIR__ . '/Pegawai.php';
 class Honorer extends Pegawai
 {
     public function __construct(
+        string $nip,
         string $nama,
-        public float $gajiPerJam,
-        public int $jamKerja,
+        public float $tarifPerJam,
+        public float $jamKerja,
     ) {
-        parent::__construct($nama, 0.0);
+        parent::__construct($nip, $nama, 0.0);
     }
 
     public function hitungGaji(): float
     {
-        return $this->gajiPerJam * $this->jamKerja;
+        return $this->tarifPerJam * $this->jamKerja;
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 class Pegawai
 {
     public function __construct(
+        public string $nip,
         public string $nama,
         protected float $gajiPokok,
     ) {
@@ -17,8 +18,11 @@ class Pegawai
 
     final public function info(): string
     {
-        $gaji = number_format($this->hitungGaji(), 0, ',', '.');
-
-        return "{$this->nama} (" . static::class . ") - Gaji: Rp{$gaji}";
+        return sprintf(
+            "[%s] %s | Gaji: Rp %s",
+            $this->nip,
+            $this->nama,
+            number_format($this->hitungGaji(), 0, ',', '.')
+        );
     }
 }

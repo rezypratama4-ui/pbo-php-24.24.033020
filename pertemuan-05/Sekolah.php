@@ -6,20 +6,31 @@ require_once __DIR__ . '/Pegawai.php';
 
 class Sekolah
 {
-    /** @var array<int, Pegawai> */
-    private array $pegawai = [];
+    /** @var Pegawai[] */
+    private array $daftarPegawai = [];
 
-    public function tambahPegawai(Pegawai $p): void
-    {
-        $this->pegawai[] = $p;
+    public function __construct(
+        public string $namaSekolah,
+    ) {
     }
 
-    public function totalGaji(): float
+    public function tambahPegawai(Pegawai $pegawai): void
+    {
+        $this->daftarPegawai[] = $pegawai;
+    }
+
+    /** @return Pegawai[] */
+    public function getDaftarPegawai(): array
+    {
+        return $this->daftarPegawai;
+    }
+
+    public function hitungTotalGaji(): float
     {
         $total = 0.0;
 
-        foreach ($this->pegawai as $p) {
-            $total += $p->hitungGaji();
+        foreach ($this->daftarPegawai as $pegawai) {
+            $total += $pegawai->hitungGaji();
         }
 
         return $total;

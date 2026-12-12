@@ -6,18 +6,18 @@ require_once __DIR__ . '/Pegawai.php';
 
 class Guru extends Pegawai
 {
-    public const int TARIF_PER_JAM = 50000;
-
     public function __construct(
+        string $nip,
         string $nama,
         float $gajiPokok,
-        public int $jamMengajar,
+        public string $mataPelajaran,
+        public float $tunjanganMengajar = 750000,
     ) {
-        parent::__construct($nama, $gajiPokok);
+        parent::__construct($nip, $nama, $gajiPokok);
     }
 
     public function hitungGaji(): float
     {
-        return parent::hitungGaji() + ($this->jamMengajar * self::TARIF_PER_JAM);
+        return parent::hitungGaji() + $this->tunjanganMengajar;
     }
 }

@@ -1,0 +1,2 @@
+Percobaan override method final public function info() pada class anak (misalnya Guru):
+Fatal error: Cannot override final method Pegawai::info()
